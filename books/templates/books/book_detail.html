@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ book.title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+
+        <h2>{{ book.title }}</h2>
+
+    </div>
+
+    <div class="card-body">
+
+        <h5 class="text-muted">
+
+            {{ book.author }}
+
+        </h5>
+
+        <hr>
+
+        <p>
+
+            <strong>Description</strong>
+
+        </p>
+
+        <p>
+
+            {{ book.description }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+            <strong>ISBN:</strong>
+
+            {{ book.isbn }}
+
+        </p>
+
+        <p>
+
+            <strong>Publish Date:</strong>
+
+            {{ book.publish_date }}
+
+        </p>
+
+        <p>
+
+            <strong>Pages:</strong>
+
+            {{ book.number_of_pages }}
+
+        </p>
+
+        <p>
+
+            <strong>Status:</strong>
+
+            {% if book.available %}
+
+            <span class="badge bg-success">
+
+                Available
+
+            </span>
+
+            {% else %}
+
+            <span class="badge bg-danger">
+
+                Borrowed
+
+            </span>
+
+            {% endif %}
+
+        </p>
+
+        <p>
+
+            <strong>Created:</strong>
+
+            {{ book.created_at }}
+
+        </p>
+
+    </div>
+
+    <div class="card-footer">
+
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">
+
+            Back
+
+        </a>
+
+        <a href="{% url 'book_update' book.id %}" class="btn btn-warning">
+
+            Edit
+
+        </a>
+
+        <a href="{% url 'book_delete' book.id %}" class="btn btn-danger">
+
+            Delete
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
