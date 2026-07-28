@@ -1,21 +1,3 @@
-# from django import forms
-# from .models import Book
-
-# class ListForm(forms.ModelForm):
-#     class Meta:
-#         model = Book
-#         fields = [
-#             "title", 
-#             "author", 
-#             "description", 
-#             "isbn", 
-#             "publish_date", 
-#             "number_of_pages", 
-#             "available", 
-#             "created_at",
-#         ]
-
-
 from django import forms
 from .models import Book
 
